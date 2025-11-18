@@ -10,6 +10,8 @@ void main() {
 }
 
 class MyApp extends StatelessWidget {
+  const MyApp({super.key});
+
   @override
   Widget build(BuildContext context) {
     return MaterialApp(
@@ -24,16 +26,16 @@ class MyApp extends StatelessWidget {
 }
 
 class HomePage extends StatefulWidget {
+  const HomePage({super.key});
+
   @override
   _HomePageState createState() => _HomePageState();
 }
 
-// Stateful widget to control the bottom navigation
 class _HomePageState extends State<HomePage> {
   int _selectedIndex = 0;
 
-  // Pages list calling the imported dart files
-  static List<Widget> _pages = <Widget>[
+  static final List<Widget> _pages = <Widget>[
     EmergencyAlertWidget(),
     ContactsPage(),
     SafetyTipsPage(),
@@ -49,10 +51,21 @@ class _HomePageState extends State<HomePage> {
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(
-        title: Text('DisasterHelp'),
+        title: Row(
+          mainAxisAlignment: MainAxisAlignment.center,
+          children: [
+            Image.asset(
+              'assets/images/emerlogo.jpeg',
+              width: 30,
+              height: 30,
+            ),
+            SizedBox(width: 10),
+            Text('DisasterHelp'),
+          ],
+        ),
         centerTitle: true,
       ),
-      body: _pages[_selectedIndex], // Show selected page
+      body: _pages[_selectedIndex],
       bottomNavigationBar: BottomNavigationBar(
         items: const [
           BottomNavigationBarItem(icon: Icon(Icons.warning), label: 'Alert'),

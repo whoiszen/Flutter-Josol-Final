@@ -10,6 +10,8 @@ class SafetyTipsPage extends StatelessWidget {
     'Stay informed by listening to official updates.',
   ];
 
+  SafetyTipsPage({super.key});
+
   @override
   Widget build(BuildContext context) {
     return ListView.builder(

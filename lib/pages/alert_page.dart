@@ -1,45 +1,70 @@
 import 'package:flutter/material.dart';
 
-// Stateless widget for Contacts Page
-class ContactsPage extends StatelessWidget {
-  final List<Map<String, String>> contacts = [
-    {'name': 'Fire Department', 'phone': '911', 'icon': 'fire'},
-    {'name': 'Police', 'phone': '911', 'icon': 'security'},
-    {'name': 'Local Hospital', 'phone': '123-456-7890', 'icon': 'healing'},
-  ];
+class EmergencyAlertWidget extends StatelessWidget {
+  const EmergencyAlertWidget({super.key});
 
-  // Simulates calling a number with SnackBar
-  void _callNumber(BuildContext context, String number) {
-    ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text('Calling $number...')));
+  void _sendAlert(BuildContext context) {
+    showDialog(
+      context: context,
+      builder: (context) => AlertDialog(
+        title: Row(
+          children: [
+            Icon(Icons.check_circle, color: Colors.green),
+            SizedBox(width: 10),
+            Text('Alert Sent'),
+          ],
+        ),
+        content: Text('Your emergency alert has been sent to local authorities.'),
+        actions: [
+          TextButton(
+            onPressed: () => Navigator.pop(context),
+            child: Text('OK'),
+          )
+        ],
+      ),
+    );
   }
 
   @override
   Widget build(BuildContext context) {
-    return ListView.builder(
-      padding: EdgeInsets.all(8),
-      itemCount: contacts.length,
-      itemBuilder: (context, index) {
-        var contact = contacts[index];
-        return Card(
-          elevation: 3,
-          margin: EdgeInsets.symmetric(vertical: 8, horizontal: 10),
-          child: ListTile(
-            contentPadding: EdgeInsets.symmetric(vertical: 10, horizontal: 20),
-            leading: Icon(
-              contact['icon'] == 'fire'
-                  ? Icons.local_fire_department
-                  : (contact['icon'] == 'security' ? Icons.security : Icons.healing),
-              color: Colors.red,
-              size: 40,
+    return Padding(
+      padding: const EdgeInsets.all(20),
+      child: Center(
+        child: Column(
+          mainAxisAlignment: MainAxisAlignment.center,
+          children: [
+            // Using Asset Image
+            Image.asset(
+              'assets/images/alert.png',
+              width: 150,
+              height: 150,
+              fit: BoxFit.contain,
             ),
-            title: Text(contact['name']!, style: TextStyle(fontSize: 18)),
-            subtitle: Text('Phone: ${contact['phone']}'),
-            trailing: Icon(Icons.call, color: Colors.green),
-            onTap: () => _callNumber(context, contact['phone']!),
-          ),
-        );
-      },
+            SizedBox(height: 20),
+            Text(
+              'Emergency Alert', 
+              style: TextStyle(fontSize: 24, fontWeight: FontWeight.bold)
+            ),
+            SizedBox(height: 10),
+            Text(
+              'In case of an emergency, quickly notify the authorities by pressing the button below.',
+              textAlign: TextAlign.center,
+              style: TextStyle(fontSize: 16),
+            ),
+            SizedBox(height: 30),
+            ElevatedButton.icon(
+              icon: Icon(Icons.send),
+              label: Text('Send Alert'),
+              style: ElevatedButton.styleFrom(
+                backgroundColor: Colors.red,
+                padding: EdgeInsets.symmetric(horizontal: 40, vertical: 15),
+                textStyle: TextStyle(fontSize: 18),
+              ),
+              onPressed: () => _sendAlert(context),
+            ),
+          ],
+        ),
+      ),
     );
   }
 }
-
